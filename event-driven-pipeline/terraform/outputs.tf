@@ -6,10 +6,10 @@ output "reports_bucket" {
   value = aws_s3_bucket.reports.bucket
 }
 
-output "ingest_lambda" {
+output "ingest_lambda_name" {
   value = aws_lambda_function.ingest.function_name
 }
 
-output "daily_report_lambda" {
+output "daily_report_lambda_name" {
   value = aws_lambda_function.daily_report.function_name
 }
