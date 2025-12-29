@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Producer</title>
+</head>
+<body>
+  <h2>Send Event</h2>
+  <button onclick="sendEvent()">Send Order Event</button>
+
+  <script>
+    function sendEvent() {
+      fetch("https://jchnydz28k.execute-api.ap-south-1.amazonaws.com/prod/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          eventType: "order_created",
+          userId: "U" + Math.floor(Math.random() * 100),
+          amount: Math.floor(Math.random() * 1000),
+          timestamp: new Date().toISOString()
+        })
+      })
+      .then(() => alert("Event Sent"))
+      .catch(() => alert("Error"));
+    }
+  </script>
+</body>
+</html>
